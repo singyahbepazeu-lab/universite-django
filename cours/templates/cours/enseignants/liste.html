@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des enseignants</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #1a1a1a;
+            padding: 2rem;
+        }
+
+        .page-container { max-width: 800px; margin: 0 auto; }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-title { font-size: 22px; font-weight: 600; color: #1a1a1a; }
+
+        .btn-add {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 18px;
+            background-color: #185FA5;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background-color 0.15s;
+        }
+
+        .btn-add:hover { background-color: #0C447C; }
+
+        .enseignant-list { display: flex; flex-direction: column; gap: 10px; }
+
+        .enseignant-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: border-color 0.15s;
+        }
+
+        .enseignant-card:hover { border-color: #c0c8d4; }
+
+        .enseignant-left { display: flex; align-items: center; gap: 12px; }
+
+        .avatar {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background-color: #E6F1FB;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #185FA5;
+        }
+
+        .enseignant-name { font-size: 15px; font-weight: 600; color: #1a1a1a; }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #6b7280;
+            font-size: 14px;
+            background: #ffffff;
+            border: 1px dashed #d1d5db;
+            border-radius: 12px;
+        }
+
+        .empty-state .empty-icon { font-size: 32px; margin-bottom: 0.75rem; }
+
+        .cours-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+        .btn-edit, .btn-delete {
+            padding: 7px 14px;
+            font-size: 13px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.15s;
+        }
+
+        .btn-edit { background: transparent; border: 1px solid #d1d5db; color: #374151; }
+        .btn-edit:hover { background-color: #f3f4f6; }
+
+        .btn-delete { background: transparent; border: 1px solid #fca5a5; color: #b91c1c; }
+        .btn-delete:hover { background-color: #fef2f2; }
+
+        .page-footer { margin-top: 1.75rem; }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #6b7280;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .btn-back:hover { color: #1a1a1a; }
+
+        @media (max-width: 600px) {
+            .enseignant-card { flex-direction: column; align-items: flex-start; }
+            .cours-actions { width: 100%; }
+            .btn-edit, .btn-delete { flex: 1; justify-content: center; }
+            .page-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+
+        <div class="page-header">
+            <h1 class="page-title">Liste des enseignants</h1>
+            <a href="{% url 'ajouter_enseignant' %}" class="btn-add">+ Ajouter un enseignant</a>
+        </div>
+
+        <div class="enseignant-list">
+            {% for enseignant in enseignants %}
+            <div class="enseignant-card">
+                <div class="enseignant-left">
+                    <div class="avatar">
+                        {{ enseignant.prenom|slice:":1" }}{{ enseignant.nom|slice:":1" }}
+                    </div>
+                    <div class="enseignant-name">{{ enseignant.nom }} {{ enseignant.prenom }}</div>
+                </div>
+                <div class="cours-actions">
+                    <a href="{% url 'modifier_enseignant' enseignant.id %}" class="btn-edit">✏ Modifier</a>
+                    <a href="{% url 'supprimer_enseignant' enseignant.id %}" class="btn-delete">🗑 Supprimer</a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <div class="empty-icon">👨‍🏫</div>
+                <p>Aucun enseignant trouvé.</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="page-footer">
+            <a href="{% url 'accueil' %}" class="btn-back">← Retour à l'accueil</a>
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des cours</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #1b7c85;
+            color: #1a1a1a;
+            padding: 1.25rem;
+        }
+
+        .container { max-width: 800px; margin: 0 auto; }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .header h1 { font-size: 20px; font-weight: 600; color: #1a1a1a; }
+
+        .btn-add {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 14px;
+            background-color: #185FA5;
+            color: #f4edf5;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background-color 0.15s;
+        }
+
+        .btn-add:hover { background-color: #0C447C; }
+
+        ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+
+        li {
+            background: #b2b1ba;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 0.65rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            transition: border-color 0.15s;
+        }
+
+        li:hover { border-color: #c0c8d4; }
+
+        .cours-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cours-icon {
+            width: 34px; height: 34px;
+            border-radius: 7px;
+            background-color: #E6F1FB;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+
+        .cours-details { display: flex; flex-direction: column; gap: 2px; }
+
+        .cours-titre { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+
+        .cours-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .credit-badge {
+            padding: 1px 8px;
+            background-color: #EAF3DE;
+            color: #3B6D11;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+        .btn-edit, .btn-delete {
+            padding: 5px 11px;
+            font-size: 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: background-color 0.15s;
+        }
+
+        .btn-edit { background: transparent; border: 1px solid #d1d5db; color: #374151; }
+        .btn-edit:hover { background-color: #f3f4f6; }
+
+        .btn-delete { background: transparent; border: 1px solid #fca5a5; color: #b91c1c; }
+        .btn-delete:hover { background-color: #fef2f2; }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #6b7280;
+            font-size: 13px;
+            background: #ffffff;
+            border: 1px dashed #d1d5db;
+            border-radius: 10px;
+        }
+
+        .empty-state .empty-icon { font-size: 28px; margin-bottom: 0.5rem; }
+
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 1rem;
+            font-size: 12px;
+            color: #6b7280;
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .back:hover { color: #1a1a1a; }
+
+        @media (max-width: 600px) {
+            li { flex-direction: column; align-items: flex-start; }
+            .actions { width: 100%; }
+            .btn-edit, .btn-delete { flex: 1; justify-content: center; }
+            .header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="header">
+            <h1>Liste des cours</h1>
+            <a href="{% url 'ajouter_cours' %}" class="btn-add">+ Ajouter un cours</a>
+        </div>
+
+        <ul>
+            {% for c in cours %}
+            <li>
+                <div class="cours-info">
+                    <div class="cours-icon">📖</div>
+                    <div class="cours-details">
+                        <span class="cours-titre">{{ c.titre }}</span>
+                        <div class="cours-meta">
+                            <span>{{ c.enseignant }}</span>
+                            <span class="credit-badge">{{ c.credit }} crédits</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="actions">
+                    <a href="{% url 'modifier_cours' c.id %}" class="btn-edit">✏️ Modifier</a>
+                    <a href="{% url 'supprimer_cours' c.id %}" class="btn-delete">🗑️ Supprimer</a>
+                </div>
+            </li>
+            {% empty %}
+            <div class="empty-state">
+                <div class="empty-icon">📖</div>
+                <p>Aucun cours disponible.</p>
+            </div>
+            {% endfor %}
+        </ul>
+
+        <a href="/" class="back">← Retour à l'accueil</a>
+
+    </div>
+</body>
+</html>
